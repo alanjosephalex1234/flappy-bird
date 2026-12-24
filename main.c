@@ -58,6 +58,7 @@ int main(int argc, char *argv[]){
     int score = 0;
     bool passed[PIPE_COUNT] = {false};
     char scoreText[16];
+    bool started = false;
 
     SDL_Texture *texture = IMG_LoadTexture(renderer, "bird.png");
 
@@ -79,8 +80,9 @@ int main(int argc, char *argv[]){
                 running = false;
             }
             if(event.type == SDL_KEYDOWN){
-                if(event.key.keysym.sym == SDLK_SPACE && !gameOver){
+                if(event.key.keysym.sym == SDLK_SPACE){
                     bird.VelocityY = -15;
+                    started = true;
                 }
                 if(event.key.keysym.sym == SDLK_r){
                     setupPipes(topPipe, bottomPipe);
@@ -102,7 +104,7 @@ int main(int argc, char *argv[]){
         textRect.h = surface->h;
         SDL_FreeSurface(surface);
 
-        if(!gameOver){
+        if(!gameOver && started){
             for(i = 0; i < PIPE_COUNT; i++){
                 if(topPipe[i].x + topPipe[i].w < 0){
                     gapY = (rand() % (MAX_GAP - MIN_GAP + 1)) + MIN_GAP;
@@ -132,7 +134,7 @@ int main(int argc, char *argv[]){
             SDL_RenderCopy(renderer, overTexture, NULL, &overRect);
         }
 
-        if(!gameOver){    
+        if(!gameOver && started){    
             for(i = 0; i < PIPE_COUNT; i++){
                 topPipe[i].x += pipeV;
                 bottomPipe[i].x += pipeV;
@@ -152,7 +154,7 @@ int main(int argc, char *argv[]){
             }
         }
 
-        if(!gameOver){
+        if(!gameOver && started){
             bird.VelocityY += gravity;
             bird.square.y += bird.VelocityY;
             if (bird.square.y + bird.square.h >= WINDOW_H){
