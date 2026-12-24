@@ -5,18 +5,10 @@
 #include <time.h>
 #include <SDL2/SDL_ttf.h>
 #include "background.h"
-
-#define PIPE_X 800
-#define PIPE_W 100
-#define GAP_H 250
-#define SPACING 300
-#define MIN_GAP 50
-#define MAX_GAP 320
-#define PIPE_COUNT 3
+#include "constants.h"
+#include "pipes.h"
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
-void drawPipe(SDL_Renderer *renderer, SDL_Rect pipe, bool isTop);
-void setupPipes(SDL_Rect topPipe[], SDL_Rect bottomPipe[]);
 
 int main(int argc, char *argv[]){
     srand(time(NULL));
@@ -154,8 +146,9 @@ int main(int argc, char *argv[]){
             }
         }
 
+        SDL_Rect hitbox = {square.x + 8, square.y + 8, square.w - 16, square.h - 16};
         for(i = 0; i < PIPE_COUNT; i++){
-            if(overlaps(square, topPipe[i]) || overlaps(square, bottomPipe[i])){
+            if(overlaps(hitbox, topPipe[i]) || overlaps(hitbox, bottomPipe[i])){
                 gameOver = true;
             }
         }
@@ -184,52 +177,6 @@ int main(int argc, char *argv[]){
     TTF_Quit();
 
     return 0;
-}
-
-void setupPipes(SDL_Rect topPipe[], SDL_Rect bottomPipe[]){
-
-    int gapY;
-    int i;
-
-    for(i = 0; i < PIPE_COUNT; i++){
-        gapY = (rand() % (MAX_GAP - MIN_GAP + 1)) + MIN_GAP;
-
-        topPipe[i].x = PIPE_X + (i * SPACING);
-        topPipe[i].y = 0;
-        topPipe[i].w = PIPE_W;
-        topPipe[i].h = gapY;
-
-        bottomPipe[i].x = PIPE_X + (i * SPACING);
-        bottomPipe[i].y = gapY + GAP_H;
-        bottomPipe[i].w = PIPE_W;
-        bottomPipe[i].h = 600 - (topPipe[i].h + GAP_H);
-    }
-}
-
-void drawPipe(SDL_Renderer *renderer, SDL_Rect pipe, bool isTop){
-
-    SDL_Rect cap = {pipe.x, 0, pipe.w, 30};
-    if(isTop){
-        cap.y = pipe.h - 30;
-    }
-    else{
-        cap.y = pipe.y;
-    }
-
-    pipe.x += 5;
-    pipe.w -= 10;
-
-    SDL_SetRenderDrawColor(renderer, 44, 176, 26, 255);
-    SDL_RenderFillRect(renderer, &pipe);
-
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderDrawRect(renderer, &pipe);
-
-    SDL_SetRenderDrawColor(renderer, 0, 100, 0, 255);
-    SDL_RenderFillRect(renderer, &cap);
-
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderDrawRect(renderer, &cap);
 }
 
 bool overlaps(SDL_Rect a, SDL_Rect b){
