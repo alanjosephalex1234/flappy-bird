@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <SDL2/SDL_ttf.h>
+#include "background.h"
 
 #define PIPE_X 800
 #define PIPE_W 100
@@ -15,7 +16,6 @@
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
 void drawPipe(SDL_Renderer *renderer, SDL_Rect pipe, bool isTop);
-void drawBackground(SDL_Renderer *renderer);
 void setupPipes(SDL_Rect topPipe[], SDL_Rect bottomPipe[]);
 
 int main(int argc, char *argv[]){
@@ -203,18 +203,6 @@ void setupPipes(SDL_Rect topPipe[], SDL_Rect bottomPipe[]){
         bottomPipe[i].y = gapY + GAP_H;
         bottomPipe[i].w = PIPE_W;
         bottomPipe[i].h = 600 - (topPipe[i].h + GAP_H);
-    }
-}
-
-void drawBackground(SDL_Renderer *renderer){
-    int r, g, b, rb, rt, gb, gt, bb, bt;
-    rb = 200; rt = 80; gb = 230; gt = 160; bb = 245; bt = 230;
-    for(int i = 0; i < 600; i++){
-        r = rt + (rb - rt) * i / 600;
-        g = gt + (gb - gt) * i / 600;
-        b = bt + (bb - bt) * i / 600;
-        SDL_SetRenderDrawColor(renderer, r, g, b, SDL_ALPHA_OPAQUE);
-        SDL_RenderDrawLine(renderer, 0, i, 800, i);
     }
 }
 
