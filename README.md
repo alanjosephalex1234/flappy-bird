@@ -18,7 +18,7 @@ sudo apt install build-essential libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev
 Compile and run:
 
 ```
-gcc main.c -o flappybird $(pkg-config --cflags --libs sdl2 SDL2_image SDL2_ttf)
+make
 ./flappybird
 ```
 
