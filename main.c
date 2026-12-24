@@ -7,6 +7,7 @@
 #include "background.h"
 #include "constants.h"
 #include "pipes.h"
+#include "bird.h"
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
 
@@ -42,7 +43,7 @@ int main(int argc, char *argv[]){
     }
 
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-    SDL_Rect square = {200, 150, 75, 50};
+    Bird bird = {{200, 150, 75, 50}, 1};
     SDL_Rect topPipe[3];
     SDL_Rect bottomPipe[3];
 
@@ -50,7 +51,6 @@ int main(int argc, char *argv[]){
 
     bool running = true;
     SDL_Event event;
-    int VelocityY = 1;
     int gravity = 1;
     int pipeV = -4;
     int gapY, i;
@@ -80,12 +80,12 @@ int main(int argc, char *argv[]){
             }
             if(event.type == SDL_KEYDOWN){
                 if(event.key.keysym.sym == SDLK_SPACE && !gameOver){
-                    VelocityY = -15;
+                    bird.VelocityY = -15;
                 }
                 if(event.key.keysym.sym == SDLK_r){
                     setupPipes(topPipe, bottomPipe);
-                    square.y = 150;
-                    VelocityY = 1;
+                    bird.square.y = 150;
+                    bird.VelocityY = 1;
                     gameOver = false;
                     for(i = 0; i < PIPE_COUNT; i++){
                         passed[i] = false;
@@ -127,7 +127,7 @@ int main(int argc, char *argv[]){
 
         SDL_RenderCopy(renderer, textTexture, NULL, &textRect);
         SDL_DestroyTexture(textTexture);
-        SDL_RenderCopy(renderer, texture, NULL, &square);
+        SDL_RenderCopy(renderer, texture, NULL, &bird.square);
         if(gameOver){
             SDL_RenderCopy(renderer, overTexture, NULL, &overRect);
         }
@@ -138,14 +138,14 @@ int main(int argc, char *argv[]){
                 bottomPipe[i].x += pipeV;
             }
             for(i = 0; i < PIPE_COUNT; i++){
-                if(topPipe[i].x+topPipe[i].w < square.x && !passed[i]){
+                if(topPipe[i].x+topPipe[i].w < bird.square.x && !passed[i]){
                     score++;
                     passed[i] = true;
                 }
             }
         }
 
-        SDL_Rect hitbox = {square.x + 8, square.y + 8, square.w - 16, square.h - 16};
+        SDL_Rect hitbox = {bird.square.x + 8, bird.square.y + 8, bird.square.w - 16, bird.square.h - 16};
         for(i = 0; i < PIPE_COUNT; i++){
             if(overlaps(hitbox, topPipe[i]) || overlaps(hitbox, bottomPipe[i])){
                 gameOver = true;
@@ -153,16 +153,16 @@ int main(int argc, char *argv[]){
         }
 
         if(!gameOver){
-            VelocityY += gravity;
-            square.y += VelocityY;
-            if (square.y + square.h >= WINDOW_H){
-                square.y = WINDOW_H - square.h;
-                VelocityY = 0;
+            bird.VelocityY += gravity;
+            bird.square.y += bird.VelocityY;
+            if (bird.square.y + bird.square.h >= WINDOW_H){
+                bird.square.y = WINDOW_H - bird.square.h;
+                bird.VelocityY = 0;
                 gameOver = true;
             }
-            if(square.y <= 0){
-                square.y = 0;
-                VelocityY = -VelocityY;
+            if(bird.square.y <= 0){
+                bird.square.y = 0;
+                bird.VelocityY = -bird.VelocityY;
             }
         }
 
