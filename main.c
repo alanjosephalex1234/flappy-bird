@@ -34,7 +34,7 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-    SDL_Window *window = SDL_CreateWindow("Flappy Bird", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_SHOWN);
+    SDL_Window *window = SDL_CreateWindow("Flappy Bird", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WINDOW_W, WINDOW_H, SDL_WINDOW_SHOWN);
     
     if(window == NULL){
         printf("Failed to load window!");
@@ -70,7 +70,7 @@ int main(int argc, char *argv[]){
     SDL_Rect textRect = {20, 20, 0, 0};
     SDL_Surface *surface = TTF_RenderText_Blended(font, "Game Over! - Press R", white);
     SDL_Texture *overTexture = SDL_CreateTextureFromSurface(renderer, surface);
-    SDL_Rect overRect = {(800 - surface->w) / 2, (600 - surface->h) / 2, surface->w, surface->h};
+    SDL_Rect overRect = {(WINDOW_W - surface->w) / 2, (WINDOW_H - surface->h) / 2, surface->w, surface->h};
     SDL_FreeSurface(surface);
 
     while(running){
@@ -106,12 +106,12 @@ int main(int argc, char *argv[]){
             for(i = 0; i < PIPE_COUNT; i++){
                 if(topPipe[i].x + topPipe[i].w < 0){
                     gapY = (rand() % (MAX_GAP - MIN_GAP + 1)) + MIN_GAP;
-                    topPipe[i].x = 800;
+                    topPipe[i].x = WINDOW_W;
                     passed[i] = false;
-                    bottomPipe[i].x = 800;
+                    bottomPipe[i].x = WINDOW_W;
                     topPipe[i].h = gapY;
                     bottomPipe[i].y = gapY + GAP_H;
-                    bottomPipe[i].h = 600 - (topPipe[i].h + GAP_H);
+                    bottomPipe[i].h = WINDOW_H - (topPipe[i].h + GAP_H);
                 }
             }
         }
@@ -140,7 +140,6 @@ int main(int argc, char *argv[]){
             for(i = 0; i < PIPE_COUNT; i++){
                 if(topPipe[i].x+topPipe[i].w < square.x && !passed[i]){
                     score++;
-                    printf("%d\n", score);
                     passed[i] = true;
                 }
             }
@@ -156,8 +155,8 @@ int main(int argc, char *argv[]){
         if(!gameOver){
             VelocityY += gravity;
             square.y += VelocityY;
-            if (square.y + square.h >= 600){
-                square.y = 600 - square.h;
+            if (square.y + square.h >= WINDOW_H){
+                square.y = WINDOW_H - square.h;
                 VelocityY = 0;
                 gameOver = true;
             }
@@ -175,6 +174,9 @@ int main(int argc, char *argv[]){
     SDL_DestroyTexture(texture);
     TTF_CloseFont(font);
     TTF_Quit();
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
 
     return 0;
 }

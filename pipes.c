@@ -17,7 +17,7 @@ void setupPipes(SDL_Rect topPipe[], SDL_Rect bottomPipe[]){
         bottomPipe[i].x = PIPE_X + (i * SPACING);
         bottomPipe[i].y = gapY + GAP_H;
         bottomPipe[i].w = PIPE_W;
-        bottomPipe[i].h = 600 - (topPipe[i].h + GAP_H);
+        bottomPipe[i].h = WINDOW_H - (topPipe[i].h + GAP_H);
     }
 }
 
