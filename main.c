@@ -73,6 +73,10 @@ int main(int argc, char *argv[]){
     SDL_Texture *overTexture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_Rect overRect = {(WINDOW_W - surface->w) / 2, (WINDOW_H - surface->h) / 2, surface->w, surface->h};
     SDL_FreeSurface(surface);
+    surface = TTF_RenderText_Solid(font, "Press Space to Start", white);
+    SDL_Texture *startTexture = SDL_CreateTextureFromSurface(renderer, surface);
+    SDL_Rect startRect = {(WINDOW_W - surface->w) / 2, (WINDOW_H - surface->h) / 2, surface->w, surface->h};
+    SDL_FreeSurface(surface);
 
     while(running){
         while(SDL_PollEvent(&event)){
@@ -130,6 +134,9 @@ int main(int argc, char *argv[]){
         SDL_RenderCopy(renderer, textTexture, NULL, &textRect);
         SDL_DestroyTexture(textTexture);
         SDL_RenderCopy(renderer, texture, NULL, &bird.square);
+        if(!started){
+            SDL_RenderCopy(renderer, startTexture, NULL, &startRect);
+        }
         if(gameOver){
             SDL_RenderCopy(renderer, overTexture, NULL, &overRect);
         }
@@ -172,6 +179,7 @@ int main(int argc, char *argv[]){
         SDL_Delay(16);
     }
 
+    SDL_DestroyTexture(startTexture);
     SDL_DestroyTexture(overTexture);
     SDL_DestroyTexture(texture);
     TTF_CloseFont(font);
