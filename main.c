@@ -59,6 +59,7 @@ int main(int argc, char *argv[]){
     bool passed[PIPE_COUNT] = {false};
     char scoreText[16];
     bool started = false;
+    int highscore = 0;
 
     SDL_Texture *texture = IMG_LoadTexture(renderer, "bird.png");
 
@@ -78,6 +79,12 @@ int main(int argc, char *argv[]){
     SDL_Rect startRect = {(WINDOW_W - surface->w) / 2, (WINDOW_H - surface->h) / 2, surface->w, surface->h};
     SDL_FreeSurface(surface);
 
+    FILE *ofile = fopen("highscore.txt", "r");
+    if(ofile != NULL){
+        fscanf(ofile, "%d", &highscore);
+        fclose(ofile);
+    }
+
     while(running){
         while(SDL_PollEvent(&event)){
             if(event.type == SDL_QUIT){
@@ -96,6 +103,7 @@ int main(int argc, char *argv[]){
                     for(i = 0; i < PIPE_COUNT; i++){
                         passed[i] = false;
                     }
+                    printf("%d\n", highscore);
                     score = 0;
                 }
             }
@@ -149,6 +157,10 @@ int main(int argc, char *argv[]){
             for(i = 0; i < PIPE_COUNT; i++){
                 if(topPipe[i].x+topPipe[i].w < bird.square.x && !passed[i]){
                     score++;
+                    if(score > highscore){
+                        highscore = score;
+                        printf("%d\n", highscore);
+                    }
                     passed[i] = true;
                 }
             }
@@ -177,6 +189,15 @@ int main(int argc, char *argv[]){
 
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
+    }
+
+    FILE *file = fopen("highscore.txt", "w");
+    if(file == NULL){
+        printf("Failed");
+    }
+    else{
+        fprintf(file, "%d", highscore);
+        fclose(file);
     }
 
     SDL_DestroyTexture(startTexture);
