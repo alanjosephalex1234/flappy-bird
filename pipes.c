@@ -37,11 +37,27 @@ void drawPipe(SDL_Renderer *renderer, SDL_Rect pipe, bool isTop){
     SDL_SetRenderDrawColor(renderer, 44, 176, 26, 255);
     SDL_RenderFillRect(renderer, &pipe);
 
+    SDL_Rect strip1 = {pipe.x + 10, pipe.y, 12, pipe.h};
+    SDL_SetRenderDrawColor(renderer, 120, 220, 80, 255);
+    SDL_RenderFillRect(renderer, &strip1);
+
+    SDL_Rect shadow1 = {pipe.x + pipe.w - 16, pipe.y, 16, pipe.h};
+    SDL_SetRenderDrawColor(renderer, 30, 125, 18, 255);
+    SDL_RenderFillRect(renderer, &shadow1);
+
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderDrawRect(renderer, &pipe);
 
     SDL_SetRenderDrawColor(renderer, 0, 100, 0, 255);
     SDL_RenderFillRect(renderer, &cap);
+
+    SDL_Rect strip2 = {cap.x + 15, cap.y, 12, cap.h};
+    SDL_SetRenderDrawColor(renderer, 50, 160, 40, 255);
+    SDL_RenderFillRect(renderer, &strip2);
+
+    SDL_Rect shadow2 = {cap.x + cap.w - 21, cap.y, 21, cap.h};
+    SDL_SetRenderDrawColor(renderer, 0, 70, 0, 255);
+    SDL_RenderFillRect(renderer, &shadow2);
 
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
     SDL_RenderDrawRect(renderer, &cap);
