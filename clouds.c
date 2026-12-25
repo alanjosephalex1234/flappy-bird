@@ -9,8 +9,12 @@ void drawClouds(SDL_Renderer *renderer, SDL_Texture *cloudTexture, SDL_Rect clou
 
 void updateClouds(SDL_Rect cloud[]){
     for(int i = 0; i < CLOUD_COUNT; i++){
+        // Slower than the pipes, which makes the clouds seem far away.
         cloud[i].x += CLOUD_V;
-         if(cloud[i].x + cloud[i].w < 0){
+
+        // Once the right edge is off the left side, start again
+        // just beyond the right side of the window.
+        if(cloud[i].x + cloud[i].w < 0){
             cloud[i].x = WINDOW_W;
         }
     }
