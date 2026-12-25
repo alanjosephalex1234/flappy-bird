@@ -182,9 +182,9 @@ int main(int argc, char *argv[]){
                 // to the right edge with a new random gap.
                 if(topPipe[i].x + topPipe[i].w < 0){
                     int gapY = (rand() % (MAX_GAP - MIN_GAP + 1)) + MIN_GAP;
-                    topPipe[i].x = WINDOW_W;
+                    topPipe[i].x += PIPE_COUNT * SPACING;
                     topPipe[i].h = gapY;
-                    bottomPipe[i].x = WINDOW_W;
+                    bottomPipe[i].x = topPipe[i].x;
                     bottomPipe[i].y = gapY + GAP_H;
                     bottomPipe[i].h = WINDOW_H - (gapY + GAP_H);
                     passed[i] = false;
