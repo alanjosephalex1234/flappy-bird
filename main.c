@@ -28,7 +28,7 @@ int main(int argc, char *argv[]){
         printf("Failure!\n");
         return 1;
     }
-    TTF_Font *font = TTF_OpenFont("font.ttf", 36);
+    TTF_Font *font = TTF_OpenFont("PressStart2P-Regular.ttf", 24);
 
     if(font == NULL){
         printf("%s", TTF_GetError());
@@ -69,7 +69,7 @@ int main(int argc, char *argv[]){
 
     SDL_Color white = {255, 255, 255, 255};
     SDL_Rect textRect = {20, 20, 0, 0};
-    SDL_Surface *surface = TTF_RenderText_Blended(font, "Game Over! - Press R", white);
+    SDL_Surface *surface = TTF_RenderText_Solid(font, "Game Over! - Press R to retry", white);
     SDL_Texture *overTexture = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_Rect overRect = {(WINDOW_W - surface->w) / 2, (WINDOW_H - surface->h) / 2, surface->w, surface->h};
     SDL_FreeSurface(surface);
@@ -98,7 +98,7 @@ int main(int argc, char *argv[]){
         }
 
         snprintf(scoreText, sizeof(scoreText), "%d", score);
-        SDL_Surface *surface = TTF_RenderText_Blended(font, scoreText, white);
+        SDL_Surface *surface = TTF_RenderText_Solid(font, scoreText, white);
         SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, surface);
         textRect.w = surface->w;
         textRect.h = surface->h;

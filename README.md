@@ -29,4 +29,4 @@ make
 
 ## Credits
 
-Font: DejaVu Sans Bold
+Font: Press Start 2P, licensed under SIL Open Font License(see OFL.txt)
