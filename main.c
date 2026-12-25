@@ -62,8 +62,13 @@ int main(int argc, char *argv[]){
     int highscore = 0;
 
     SDL_Texture *texture = IMG_LoadTexture(renderer, "bird.png");
+    SDL_Texture *texture2 = IMG_LoadTexture(renderer, "bird2.png");
 
     if(texture == NULL){
+        printf("Failed to load texture!");
+        return 1;
+    }
+    if(texture2 == NULL){
         printf("Failed to load texture!");
         return 1;
     }
@@ -103,13 +108,12 @@ int main(int argc, char *argv[]){
                     for(i = 0; i < PIPE_COUNT; i++){
                         passed[i] = false;
                     }
-                    printf("%d\n", highscore);
                     score = 0;
                 }
             }
         }
 
-        snprintf(scoreText, sizeof(scoreText), "%d", score);
+        snprintf(scoreText, sizeof(scoreText), "%d Best: %d", score, highscore);
         SDL_Surface *surface = TTF_RenderText_Solid(font, scoreText, white);
         SDL_Texture *textTexture = SDL_CreateTextureFromSurface(renderer, surface);
         textRect.w = surface->w;
@@ -141,7 +145,12 @@ int main(int argc, char *argv[]){
 
         SDL_RenderCopy(renderer, textTexture, NULL, &textRect);
         SDL_DestroyTexture(textTexture);
-        SDL_RenderCopy(renderer, texture, NULL, &bird.square);
+        if(bird.VelocityY < 0){
+            SDL_RenderCopy(renderer, texture, NULL, &bird.square);
+        }
+        else{
+            SDL_RenderCopy(renderer, texture2, NULL, &bird.square);
+        }
         if(!started){
             SDL_RenderCopy(renderer, startTexture, NULL, &startRect);
         }
@@ -159,7 +168,6 @@ int main(int argc, char *argv[]){
                     score++;
                     if(score > highscore){
                         highscore = score;
-                        printf("%d\n", highscore);
                     }
                     passed[i] = true;
                 }
