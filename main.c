@@ -53,6 +53,7 @@ int main(int argc, char *argv[]){
     Bird bird = {{200, 150, 75, 50}, 1};
     SDL_Rect topPipe[3];
     SDL_Rect bottomPipe[3];
+    SDL_Rect cloud[CLOUD_COUNT] = {{100, 50, 160, 80}, {250, 85, 150, 75}, {410, 40, 180, 90}, {600, 110, 160, 80}, {760, 75, 200, 100}};
     SDL_Rect ground = {0, WINDOW_H - GROUND_H, WINDOW_W, GROUND_H};
 
     setupPipes(topPipe, bottomPipe);
@@ -69,9 +70,11 @@ int main(int argc, char *argv[]){
     bool started = false;
     int highscore = 0;
     int groundOffset = 0;
+    int cloudV = -1;
 
     SDL_Texture *texture = IMG_LoadTexture(renderer, "bird.png");
     SDL_Texture *texture2 = IMG_LoadTexture(renderer, "bird2.png");
+    SDL_Texture *cloudTexture = IMG_LoadTexture(renderer, "cloud.png");
     Mix_Chunk *flapSound = Mix_LoadWAV("flap.wav");
     Mix_Chunk *pointSound = Mix_LoadWAV("point.wav");
     Mix_Chunk *hitSound = Mix_LoadWAV("hit.wav");
@@ -154,6 +157,10 @@ int main(int argc, char *argv[]){
         SDL_RenderClear(renderer);
         drawBackground(renderer);
 
+        for(i = 0; i < CLOUD_COUNT; i++){
+            SDL_RenderCopy(renderer, cloudTexture, NULL, &cloud[i]);
+        }
+
         for(i = 0; i < PIPE_COUNT; i++){
             drawPipe(renderer, topPipe[i], true);
             drawPipe(renderer, bottomPipe[i], false);
@@ -203,6 +210,13 @@ int main(int argc, char *argv[]){
             if(groundOffset <= -40){
                 groundOffset = 0;
             }
+
+            for( i = 0; i < CLOUD_COUNT; i++){
+                cloud[i].x += cloudV;
+                if(cloud[i].x + cloud[i].w < 0){
+                    cloud[i].x = WINDOW_W;
+                }
+            }
         }
 
         SDL_Rect hitbox = {bird.square.x + 8, bird.square.y + 8, bird.square.w - 16, bird.square.h - 16};
@@ -247,6 +261,7 @@ int main(int argc, char *argv[]){
     SDL_DestroyTexture(overTexture);
     SDL_DestroyTexture(texture2);
     SDL_DestroyTexture(texture);
+    SDL_DestroyTexture(cloudTexture);
     TTF_CloseFont(font);
     TTF_Quit();
     SDL_DestroyRenderer(renderer);
