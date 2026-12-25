@@ -23,6 +23,7 @@
 #include "pipes.h"
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
+void saveHighscore(int highscore);
 
 int main(int argc, char *argv[]){
 
@@ -218,6 +219,7 @@ int main(int argc, char *argv[]){
                 // The bird stays overlapping after a crash, so this check
                 // makes the sound play only once.
                 if(!gameOver){
+                    saveHighscore(highscore);
                     Mix_PlayChannel(-1, hitSound, 0);
                 }
                 gameOver = true;
@@ -233,12 +235,18 @@ int main(int argc, char *argv[]){
             if(bird.square.y + bird.square.h >= WINDOW_H - GROUND_H){
                 bird.square.y = WINDOW_H - GROUND_H - bird.square.h;
                 bird.VelocityY = 0;
+                if(!gameOver){
+                    saveHighscore(highscore);
+                }
                 gameOver = true;
                 Mix_PlayChannel(-1, hitSound, 0);
             }
             // Ceiling: hitting the ceiling ends the game
             if(bird.square.y <= 0){
                 bird.square.y = 0;
+                if(!gameOver){
+                    saveHighscore(highscore);
+                }
                 gameOver = true;
                 Mix_PlayChannel(-1, hitSound, 0);
             }
@@ -285,16 +293,7 @@ int main(int argc, char *argv[]){
         SDL_Delay(16);    // about 60 frames per second
     }
 
-    /* ---------- Save the high score ---------- */
-
-    FILE *saveFile = fopen("highscore.txt", "w");
-    if(saveFile == NULL){
-        printf("Failed");
-    }
-    else{
-        fprintf(saveFile, "%d", highscore);
-        fclose(saveFile);
-    }
+    saveHighscore(highscore);
 
     /* ---------- Clean up, roughly in reverse order of creation ---------- */
 
@@ -327,4 +326,17 @@ bool overlaps(SDL_Rect a, SDL_Rect b){
              b.x + b.w <= a.x ||
              a.y + a.h <= b.y ||
              b.y + b.h <= a.y);
+}
+
+    /* ---------- Save the high score ---------- */
+void saveHighscore(int highscore){
+
+    FILE *saveFile = fopen("highscore.txt", "w");
+    if(saveFile == NULL){
+        printf("Failed");
+    }
+    else{
+        fprintf(saveFile, "%d", highscore);
+        fclose(saveFile);
+    }
 }
