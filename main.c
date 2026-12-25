@@ -154,7 +154,7 @@ int main(int argc, char *argv[]){
             }
             if(event.type == SDL_KEYDOWN){
                 // Space: flap (the first flap also starts the game)
-                if(event.key.keysym.sym == SDLK_SPACE && !gameOver){
+                if(event.key.keysym.sym == SDLK_SPACE && !gameOver && !event.key.repeat){
                     bird.VelocityY = -15;    // negative means upwards
                     started = true;
                     Mix_PlayChannel(-1, flapSound, 0);
@@ -236,10 +236,11 @@ int main(int argc, char *argv[]){
                 gameOver = true;
                 Mix_PlayChannel(-1, hitSound, 0);
             }
-            // Ceiling: the bird bounces off it.
+            // Ceiling: hitting the ceiling ends the game
             if(bird.square.y <= 0){
                 bird.square.y = 0;
-                bird.VelocityY = -bird.VelocityY;
+                gameOver = true;
+                Mix_PlayChannel(-1, hitSound, 0);
             }
         }
 
