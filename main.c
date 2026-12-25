@@ -10,6 +10,7 @@
 #include "constants.h"
 #include "pipes.h"
 #include "bird.h"
+#include "clouds.h"
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
 
@@ -70,7 +71,6 @@ int main(int argc, char *argv[]){
     bool started = false;
     int highscore = 0;
     int groundOffset = 0;
-    int cloudV = -1;
 
     SDL_Texture *texture = IMG_LoadTexture(renderer, "bird.png");
     SDL_Texture *texture2 = IMG_LoadTexture(renderer, "bird2.png");
@@ -157,9 +157,7 @@ int main(int argc, char *argv[]){
         SDL_RenderClear(renderer);
         drawBackground(renderer);
 
-        for(i = 0; i < CLOUD_COUNT; i++){
-            SDL_RenderCopy(renderer, cloudTexture, NULL, &cloud[i]);
-        }
+        drawClouds(renderer, cloudTexture, cloud);
 
         for(i = 0; i < PIPE_COUNT; i++){
             drawPipe(renderer, topPipe[i], true);
@@ -211,15 +209,10 @@ int main(int argc, char *argv[]){
                 groundOffset = 0;
             }
 
-            for( i = 0; i < CLOUD_COUNT; i++){
-                cloud[i].x += cloudV;
-                if(cloud[i].x + cloud[i].w < 0){
-                    cloud[i].x = WINDOW_W;
-                }
-            }
+            updateClouds(cloud);
         }
 
-        SDL_Rect hitbox = {bird.square.x + 8, bird.square.y + 8, bird.square.w - 16, bird.square.h - 16};
+        SDL_Rect hitbox = {bird.square.x + 4, bird.square.y + 4, bird.square.w - 8, bird.square.h - 8};
         for(i = 0; i < PIPE_COUNT; i++){
             if(overlaps(hitbox, topPipe[i]) || overlaps(hitbox, bottomPipe[i])){
                 if(!gameOver){

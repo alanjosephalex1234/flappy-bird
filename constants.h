@@ -12,5 +12,6 @@
 #define WINDOW_H 660
 #define GROUND_H 60
 #define CLOUD_COUNT 5
+#define CLOUD_V -1
 
 #endif
