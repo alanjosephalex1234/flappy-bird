@@ -1,2 +1,2 @@
-flappybird: main.c background.c background.h constants.h pipes.c pipes.h bird.h clouds.c clouds.h
-	gcc main.c background.c pipes.c clouds.c -o flappybird $$(pkg-config --cflags --libs sdl2 SDL2_image SDL2_ttf SDL2_mixer)
+flappybird: main.c background.c background.h constants.h pipes.c pipes.h bird.h clouds.c clouds.h ground.c ground.h
+	gcc main.c background.c pipes.c clouds.c ground.c -o flappybird $$(pkg-config --cflags --libs sdl2 SDL2_image SDL2_ttf SDL2_mixer)

@@ -11,6 +11,7 @@
 #include "pipes.h"
 #include "bird.h"
 #include "clouds.h"
+#include "ground.h"
 
 bool overlaps(SDL_Rect a, SDL_Rect b);
 
@@ -55,14 +56,12 @@ int main(int argc, char *argv[]){
     SDL_Rect topPipe[3];
     SDL_Rect bottomPipe[3];
     SDL_Rect cloud[CLOUD_COUNT] = {{100, 50, 160, 80}, {250, 85, 150, 75}, {410, 40, 180, 90}, {600, 110, 160, 80}, {760, 75, 200, 100}};
-    SDL_Rect ground = {0, WINDOW_H - GROUND_H, WINDOW_W, GROUND_H};
 
     setupPipes(topPipe, bottomPipe);
 
     bool running = true;
     SDL_Event event;
     int gravity = 1;
-    int pipeV = -4;
     int gapY, i;
     bool gameOver = false;
     int score = 0;
@@ -156,20 +155,12 @@ int main(int argc, char *argv[]){
         SDL_SetRenderDrawColor(renderer, 55, 65, 75, 255);
         SDL_RenderClear(renderer);
         drawBackground(renderer);
-
         drawClouds(renderer, cloudTexture, cloud);
-
         for(i = 0; i < PIPE_COUNT; i++){
             drawPipe(renderer, topPipe[i], true);
             drawPipe(renderer, bottomPipe[i], false);
         }
-        SDL_SetRenderDrawColor(renderer, 222, 190, 120, 255);
-        SDL_RenderFillRect(renderer, &ground);
-        SDL_SetRenderDrawColor(renderer, 196, 160, 90, 255);
-        for(int x = groundOffset; x < WINDOW_W; x += 40){
-            SDL_Rect stripe = {x, WINDOW_H - GROUND_H, 20, GROUND_H};
-            SDL_RenderFillRect(renderer, &stripe);
-        }
+        drawGround(renderer, groundOffset);
 
         SDL_RenderCopy(renderer, textTexture, NULL, &textRect);
         SDL_DestroyTexture(textTexture);
@@ -179,17 +170,19 @@ int main(int argc, char *argv[]){
         else{
             SDL_RenderCopy(renderer, texture2, NULL, &bird.square);
         }
+
         if(!started){
             SDL_RenderCopy(renderer, startTexture, NULL, &startRect);
         }
+
         if(gameOver){
             SDL_RenderCopy(renderer, overTexture, NULL, &overRect);
         }
 
         if(!gameOver && started){    
             for(i = 0; i < PIPE_COUNT; i++){
-                topPipe[i].x += pipeV;
-                bottomPipe[i].x += pipeV;
+                topPipe[i].x += PIPE_V;
+                bottomPipe[i].x += PIPE_V;
             }
             for(i = 0; i < PIPE_COUNT; i++){
                 if(topPipe[i].x+topPipe[i].w < bird.square.x && !passed[i]){
@@ -204,11 +197,7 @@ int main(int argc, char *argv[]){
         }
 
         if(!gameOver){
-            groundOffset += pipeV;
-            if(groundOffset <= -40){
-                groundOffset = 0;
-            }
-
+            updateGround(&groundOffset);
             updateClouds(cloud);
         }
 

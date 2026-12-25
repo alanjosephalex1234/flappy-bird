@@ -13,5 +13,6 @@
 #define GROUND_H 60
 #define CLOUD_COUNT 5
 #define CLOUD_V -1
+#define PIPE_V -4
 
 #endif
