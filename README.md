@@ -12,7 +12,7 @@ This is a flappy bird clone I made in C using SDL2 library. I made it so that I 
 Install the libraries (Ubuntu / WSL):
 
 ```
-sudo apt install build-essential libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev
+sudo apt install build-essential libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev
 ```
 
 Compile and run:
@@ -30,3 +30,7 @@ make
 ## Credits
 
 Font: Press Start 2P, licensed under SIL Open Font License(see OFL.txt)
+
+## Known issues
+
+- Sound effects have a slight delay when running under WSL (not fixed yet).
